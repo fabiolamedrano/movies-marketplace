@@ -14,6 +14,7 @@ class Movie extends Model
 {
     use HasFactory, SoftDeletes;
 
+    // user_id NO es fillable: siempre se asigna desde el service (evita mass assignment)
     protected $fillable = ['title', 'genre', 'format', 'price', 'stock', 'synopsis'];
 
     protected function casts(): array
