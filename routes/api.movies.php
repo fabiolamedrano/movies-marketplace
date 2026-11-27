@@ -7,11 +7,11 @@ Route::get('live', function () {
     return response()->json(['service' => 'movies', 'live' => 'is running'], 200);
 });
 
-// leer el catalogo es publico
+// Leer el catálogo es público
 Route::get("", [MovieController::class, 'index'])->name('movies.index');
 Route::get("{movieId}", [MovieController::class, 'find'])->whereNumber('movieId')->name('movies.find');
 
-// escribir exige token, sin token  da 401
+// Escribir exige token
 Route::middleware('auth:sanctum')->group(function () {
     Route::post("", [MovieController::class, 'store'])->name('movies.store');
     Route::put("{movieId}", [MovieController::class, 'update'])->whereNumber('movieId')->name('movies.update');

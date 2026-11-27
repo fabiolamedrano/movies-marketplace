@@ -8,16 +8,22 @@ Route::get('/', function (Request $request) {
     return response()->json(['live' => 'Movie Marketplace API is running'], 200);
 });
 
+// Módulo de Autenticación (registro, login, logout, perfil)
+Route::prefix('auth')->group(function () {
+    require __DIR__ . '/api.auth.php';
+});
+
 // Módulo de Películas (Catálogo en formato físico: Blu-ray, DVD, VHS)
-Route::prefix('movies')->group(function() {
+Route::prefix('movies')->group(function () {
     require __DIR__ . '/api.movies.php';
 });
 
-// Módulo de Pedidos (Simulación de compras y reserva de inventario)
-Route::prefix('orders')->group(function() {
+// Módulo de Pedidos (compra, pago simulado, paquetes por vendedor, informes)
+Route::prefix('orders')->group(function () {
     require __DIR__ . '/api.orders.php';
 });
 
-Route::prefix('auth')->group(function () {
-    require __DIR__ . '/api.auth.php';
+// Módulo de Administración (moderación de catálogo y usuarios)
+Route::prefix('admin')->group(function () {
+    require __DIR__ . '/api.admin.php';
 });
